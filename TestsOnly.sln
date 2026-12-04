@@ -24,11 +24,15 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tests.Odin.DDD", "DomainDri
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tests.Odin.Commands", "Commands\Tests\Tests.Odin.Commands.csproj", "{56673414-CC5F-4F03-9DEE-2D7F75A14047}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tests.Odin.Antiforgery", "Antiforgery\Tests\Tests.Odin.Antiforgery.csproj", "{BEFEF12B-0117-4165-BF65-D6C85545C995}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BEFEF12B-0117-4165-BF65-D6C85545C995}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BEFEF12B-0117-4165-BF65-D6C85545C995}.Release|Any CPU.Build.0 = Release|Any CPU
 		{B091589D-960C-40F6-822F-522D099828E6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B091589D-960C-40F6-822F-522D099828E6}.Release|Any CPU.Build.0 = Release|Any CPU
 		{177EDB52-3174-4037-80DD-235222F9817B}.Release|Any CPU.ActiveCfg = Release|Any CPU

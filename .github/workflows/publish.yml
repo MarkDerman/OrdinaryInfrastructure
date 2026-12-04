@@ -48,6 +48,8 @@ jobs:
     
     - name: Package for Nuget
       run: |
+        dotnet pack ./Antiforgery/Client/Odin.Antiforgery.Client.csproj --configuration $CONFIGURATION --output $PACKAGE_DIR
+        dotnet pack ./Antiforgery/Server/Odin.Antiforgery.Server.csproj --configuration $CONFIGURATION --output $PACKAGE_DIR
         dotnet pack ./BackgroundProcessing/Abstractions/Odin.BackgroundProcessing.Abstractions.csproj --configuration $CONFIGURATION --output $PACKAGE_DIR
         dotnet pack ./BackgroundProcessing/Hangfire/Odin.BackgroundProcessing.Hangfire.csproj --configuration $CONFIGURATION --output $PACKAGE_DIR 
         dotnet pack ./BackgroundProcessing/Core/Odin.BackgroundProcessing.csproj --configuration $CONFIGURATION --output $PACKAGE_DIR

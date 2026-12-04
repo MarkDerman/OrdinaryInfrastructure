@@ -13,9 +13,8 @@ namespace Tests.Odin.Antiforgery;
 
 public class OdinAntiforgeryTokenEndpointTests
 {
-    [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
+    [TestCase(false)]
+    [TestCase(true)]
     public async Task Default_endpoint_returns_a_token_for_header_and_form_submissions(bool submitAsForm)
     {
         const string cookieName = "Odin.Test.Antiforgery";
@@ -39,27 +38,27 @@ public class OdinAntiforgeryTokenEndpointTests
         app.MapOdinAntiforgeryToken();
         app.MapPost(protectedPath, () => Results.NoContent())
             .WithMetadata(new RequireOdinAntiforgeryAttribute());
-        await app.StartAsync(TestContext.Current.CancellationToken);
+        await app.StartAsync(TestContext.CurrentContext.CancellationToken);
 
         using HttpClient client = app.GetTestClient();
-        using HttpResponseMessage tokenResponse = await client.GetAsync("/antiforgery/token", TestContext.Current.CancellationToken);
+        using HttpResponseMessage tokenResponse = await client.GetAsync("/antiforgery/token", TestContext.CurrentContext.CancellationToken);
         tokenResponse.EnsureSuccessStatusCode();
-        using JsonDocument json = JsonDocument.Parse(await tokenResponse.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
+        using JsonDocument json = JsonDocument.Parse(await tokenResponse.Content.ReadAsStringAsync(TestContext.CurrentContext.CancellationToken));
         string? formFieldName = json.RootElement.GetProperty("formFieldName").GetString();
         string? requestToken = json.RootElement.GetProperty("requestToken").GetString();
         string cookie = tokenResponse.Headers.GetValues("Set-Cookie")
             .Single(value => value.StartsWith(cookieName + "=", StringComparison.Ordinal))
             .Split(';', 2)[0];
 
-        Assert.Equal("__RequestVerificationToken", formFieldName);
-        Assert.False(string.IsNullOrEmpty(requestToken));
-        Assert.True(cookie.Length > cookieName.Length + 1);
+        Assert.That(formFieldName, Is.EqualTo("__RequestVerificationToken"));
+        Assert.That(requestToken, Is.Not.Null.And.Not.Empty);
+        Assert.That(cookie.Length, Is.GreaterThan(cookieName.Length + 1));
 
         using (HttpRequestMessage missingTokenRequest = new(HttpMethod.Post, protectedPath))
         {
             missingTokenRequest.Headers.Add("Cookie", cookie);
-            using HttpResponseMessage missingTokenResponse = await client.SendAsync(missingTokenRequest, TestContext.Current.CancellationToken);
-            Assert.Equal(HttpStatusCode.BadRequest, missingTokenResponse.StatusCode);
+            using HttpResponseMessage missingTokenResponse = await client.SendAsync(missingTokenRequest, TestContext.CurrentContext.CancellationToken);
+            Assert.That(missingTokenResponse.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
         }
 
         using HttpRequestMessage protectedRequest = new(HttpMethod.Post, protectedPath);
@@ -74,8 +73,8 @@ public class OdinAntiforgeryTokenEndpointTests
             protectedRequest.Headers.Add("RequestVerificationToken", requestToken);
         }
 
-        using HttpResponseMessage protectedResponse = await client.SendAsync(protectedRequest, TestContext.Current.CancellationToken);
+        using HttpResponseMessage protectedResponse = await client.SendAsync(protectedRequest, TestContext.CurrentContext.CancellationToken);
 
-        Assert.Equal(HttpStatusCode.NoContent, protectedResponse.StatusCode);
+        Assert.That(protectedResponse.StatusCode, Is.EqualTo(HttpStatusCode.NoContent));
     }
 }

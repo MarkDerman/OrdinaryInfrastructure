@@ -9,13 +9,12 @@ namespace Tests.Odin.Antiforgery;
 
 public class OdinAntiforgeryMiddlewareTests
 {
-    [Theory]
-    [InlineData("POST", "/portal/payment", true)]
-    [InlineData("POST", "/api/payment", false)]
-    [InlineData("PATCH", "/portal/payment", true)]
-    [InlineData("PATCH", "/api/payment", false)]
-    [InlineData("CUSTOM", "/portal/payment", true)]
-    [InlineData("HEAD", "/portal/payment", false)]
+    [TestCase("POST", "/portal/payment", true)]
+    [TestCase("POST", "/api/payment", false)]
+    [TestCase("PATCH", "/portal/payment", true)]
+    [TestCase("PATCH", "/api/payment", false)]
+    [TestCase("CUSTOM", "/portal/payment", true)]
+    [TestCase("HEAD", "/portal/payment", false)]
     public async Task Bearer_header_does_not_override_configured_route_validation(
         string method, string path, bool shouldValidate)
     {
@@ -35,7 +34,7 @@ public class OdinAntiforgeryMiddlewareTests
         antiforgery.Verify(service => service.ValidateRequestAsync(context), shouldValidate ? Times.Once() : Times.Never());
     }
 
-    [Fact]
+    [Test]
     public async Task Protected_write_without_an_authenticated_principal_stops_before_the_next_middleware()
     {
         DefaultHttpContext context = new();
@@ -50,10 +49,10 @@ public class OdinAntiforgeryMiddlewareTests
 
         await middleware.InvokeAsync(context);
 
-        Assert.Equal(StatusCodes.Status401Unauthorized, context.Response.StatusCode);
+        Assert.That(context.Response.StatusCode, Is.EqualTo(StatusCodes.Status401Unauthorized));
     }
 
-    [Fact]
+    [Test]
     public async Task Protected_patch_stops_when_token_validation_fails()
     {
         DefaultHttpContext context = new();
@@ -72,6 +71,6 @@ public class OdinAntiforgeryMiddlewareTests
 
         await middleware.InvokeAsync(context);
 
-        Assert.Equal(StatusCodes.Status400BadRequest, context.Response.StatusCode);
+        Assert.That(context.Response.StatusCode, Is.EqualTo(StatusCodes.Status400BadRequest));
     }
 }

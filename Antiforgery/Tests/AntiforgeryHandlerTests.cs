@@ -14,9 +14,8 @@ public class AntiforgeryHandlerTests
     private const string TokenHeader = "RequestVerificationToken";
     private const string WritePath = "/portal/payment";
 
-    [Theory]
-    [InlineData(false, "/antiforgery/token")]
-    [InlineData(true, "/custom/token")]
+    [TestCase(false, "/antiforgery/token")]
+    [TestCase(true, "/custom/token")]
     public async Task Each_patch_fetches_and_sends_a_fresh_antiforgery_token(
         bool useAbsoluteTokenEndpoint, string expectedTokenPath)
     {
@@ -40,19 +39,19 @@ public class AntiforgeryHandlerTests
             : new OdinAntiforgeryClientOptions { ServerBaseAddress = new Uri(serverOrigin, "/portal/") };
         using HttpClient client = CreateClient(server, options);
 
-        using HttpResponseMessage firstResponse = await client.PatchAsync(WritePath, null, TestContext.Current.CancellationToken);
-        using HttpResponseMessage secondResponse = await client.PatchAsync(WritePath, null, TestContext.Current.CancellationToken);
+        using HttpResponseMessage firstResponse = await client.PatchAsync(WritePath, null, TestContext.CurrentContext.CancellationToken);
+        using HttpResponseMessage secondResponse = await client.PatchAsync(WritePath, null, TestContext.CurrentContext.CancellationToken);
 
-        Assert.Equal(new (string, string?, string)[]
+        Assert.That(requests, Is.EqualTo(new (string, string?, string)[]
         {
             ("GET", expectedTokenPath, ""),
             ("PATCH", WritePath, "token-1"),
             ("GET", expectedTokenPath, ""),
             ("PATCH", WritePath, "token-2")
-        }, requests);
+        }));
     }
 
-    [Fact]
+    [Test]
     public async Task Rejected_write_is_returned_to_the_caller_without_a_retry()
     {
         List<string> methods = new();
@@ -70,13 +69,13 @@ public class AntiforgeryHandlerTests
         });
         using HttpClient client = CreateClient(server);
 
-        using HttpResponseMessage response = await client.PostAsync(WritePath, null, TestContext.Current.CancellationToken);
+        using HttpResponseMessage response = await client.PostAsync(WritePath, null, TestContext.CurrentContext.CancellationToken);
 
-        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
-        Assert.Equal(new[] { "GET", "POST" }, methods);
+        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        Assert.That(methods, Is.EqualTo(new[] { "GET", "POST" }));
     }
 
-    [Fact]
+    [Test]
     public async Task Cross_origin_write_is_rejected_before_fetching_or_sending_a_token()
     {
         int issuerRequests = 0;
@@ -94,19 +93,16 @@ public class AntiforgeryHandlerTests
         using HttpClient client = CreateClient(issuer);
         Uri otherDestination = new(new Uri(other.Urls.Single()), WritePath);
 
-        InvalidOperationException exception = await Assert.ThrowsAsync<InvalidOperationException>(async () =>
+        await Assert.ThatAsync(async () =>
         {
-            using HttpResponseMessage response = await client.PostAsync(otherDestination, null, TestContext.Current.CancellationToken);
-        });
-
-        Assert.Contains("same origin", exception.Message);
-        Assert.Equal(0, issuerRequests);
-        Assert.Equal(0, otherRequests);
+            using HttpResponseMessage response = await client.PostAsync(otherDestination, null, TestContext.CurrentContext.CancellationToken);
+        }, Throws.TypeOf<InvalidOperationException>().With.Message.Contains("same origin"));
+        Assert.That(issuerRequests, Is.EqualTo(0));
+        Assert.That(otherRequests, Is.EqualTo(0));
     }
 
-    [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
+    [TestCase(false)]
+    [TestCase(true)]
     public async Task A_redirect_from_the_issuer_is_never_followed(bool redirectTokenFetch)
     {
         int otherRequests = 0;
@@ -133,16 +129,16 @@ public class AntiforgeryHandlerTests
         });
         using HttpClient client = CreateClient(issuer);
 
-        using HttpResponseMessage response = await client.PostAsync(WritePath, null, TestContext.Current.CancellationToken);
+        using HttpResponseMessage response = await client.PostAsync(WritePath, null, TestContext.CurrentContext.CancellationToken);
 
-        Assert.Equal(HttpStatusCode.TemporaryRedirect, response.StatusCode);
-        Assert.Equal(redirectTokenFetch
+        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.TemporaryRedirect));
+        Assert.That(issuerRequests, Is.EqualTo(redirectTokenFetch
             ? new[] { ("GET", "") }
-            : new[] { ("GET", ""), ("POST", "test-token") }, issuerRequests);
-        Assert.Equal(0, otherRequests);
+            : new[] { ("GET", ""), ("POST", "test-token") }));
+        Assert.That(otherRequests, Is.EqualTo(0));
     }
 
-    [Fact]
+    [Test]
     public async Task Named_client_shares_write_credentials_and_preserves_outer_handlers()
     {
         List<(string Method, string? Path, string Authorization, string Cookie, string Token)> requests = new();
@@ -171,18 +167,18 @@ public class AntiforgeryHandlerTests
         using HttpRequestMessage request = new(new HttpMethod("CUSTOM"), WritePath);
         request.Headers.Add("Cookie", "Session=test-session");
 
-        using HttpResponseMessage response = await client.SendAsync(request, TestContext.Current.CancellationToken);
+        using HttpResponseMessage response = await client.SendAsync(request, TestContext.CurrentContext.CancellationToken);
 
-        Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
-        Assert.Equal(1, observedResponses);
-        Assert.Equal(new (string, string?, string, string, string)[]
+        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.NoContent));
+        Assert.That(observedResponses, Is.EqualTo(1));
+        Assert.That(requests, Is.EqualTo(new (string, string?, string, string, string)[]
         {
             ("GET", "/antiforgery/token", "Test default-credential", "Session=test-session", ""),
             ("CUSTOM", WritePath, "Test default-credential", "Session=test-session", "test-token")
-        }, requests);
+        }));
     }
 
-    [Fact]
+    [Test]
     public async Task Pooled_native_client_does_not_reuse_cookies_from_another_client()
     {
         const string cookieName = "OdinTestSession";
@@ -201,18 +197,18 @@ public class AntiforgeryHandlerTests
         using ServiceProvider provider = services.BuildServiceProvider();
         IHttpClientFactory factory = provider.GetRequiredService<IHttpClientFactory>();
         using (HttpClient first = factory.CreateClient("portal"))
-        using (HttpResponseMessage response = await first.GetAsync("/set-cookie", TestContext.Current.CancellationToken))
+        using (HttpResponseMessage response = await first.GetAsync("/set-cookie", TestContext.CurrentContext.CancellationToken))
         {
             response.EnsureSuccessStatusCode();
-            Assert.True(response.Headers.Contains("Set-Cookie"));
+            Assert.That(response.Headers.Contains("Set-Cookie"), Is.True);
         }
 
         using HttpClient second = factory.CreateClient("portal");
 
-        Assert.Equal("no-cookie", await second.GetStringAsync("/check-cookie", TestContext.Current.CancellationToken));
+        Assert.That(await second.GetStringAsync("/check-cookie", TestContext.CurrentContext.CancellationToken), Is.EqualTo("no-cookie"));
     }
 
-    [Fact]
+    [Test]
     public async Task Native_session_clients_keep_their_sign_in_and_antiforgery_cookies_separate()
     {
         const string sessionCookie = "OdinTestSession";
@@ -251,21 +247,21 @@ public class AntiforgeryHandlerTests
         Uri origin = new(server.Urls.Single());
         using HttpClient first = OdinAntiforgeryHttpClientExtensions.CreateOdinAntiforgerySessionClient(origin);
         using HttpClient second = OdinAntiforgeryHttpClientExtensions.CreateOdinAntiforgerySessionClient(origin);
-        using HttpResponseMessage firstSignIn = await first.GetAsync("/sign-in/first", TestContext.Current.CancellationToken);
-        using HttpResponseMessage secondSignIn = await second.GetAsync("/sign-in/second", TestContext.Current.CancellationToken);
+        using HttpResponseMessage firstSignIn = await first.GetAsync("/sign-in/first", TestContext.CurrentContext.CancellationToken);
+        using HttpResponseMessage secondSignIn = await second.GetAsync("/sign-in/second", TestContext.CurrentContext.CancellationToken);
         firstSignIn.EnsureSuccessStatusCode();
         secondSignIn.EnsureSuccessStatusCode();
 
-        using HttpResponseMessage firstWrite = await first.PostAsync(WritePath, null, TestContext.Current.CancellationToken);
-        using HttpResponseMessage secondWrite = await second.PostAsync(WritePath, null, TestContext.Current.CancellationToken);
+        using HttpResponseMessage firstWrite = await first.PostAsync(WritePath, null, TestContext.CurrentContext.CancellationToken);
+        using HttpResponseMessage secondWrite = await second.PostAsync(WritePath, null, TestContext.CurrentContext.CancellationToken);
 
         firstWrite.EnsureSuccessStatusCode();
         secondWrite.EnsureSuccessStatusCode();
-        Assert.Equal("first", await firstWrite.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
-        Assert.Equal("second", await secondWrite.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
+        Assert.That(await firstWrite.Content.ReadAsStringAsync(TestContext.CurrentContext.CancellationToken), Is.EqualTo("first"));
+        Assert.That(await secondWrite.Content.ReadAsStringAsync(TestContext.CurrentContext.CancellationToken), Is.EqualTo("second"));
     }
 
-    [Fact]
+    [Test]
     public async Task Failed_token_fetch_reaches_outer_response_handler_without_sending_the_write()
     {
         List<string> methods = new();
@@ -282,14 +278,14 @@ public class AntiforgeryHandlerTests
         using ServiceProvider provider = services.BuildServiceProvider();
         using HttpClient client = provider.GetRequiredService<IHttpClientFactory>().CreateClient("portal");
 
-        using HttpResponseMessage response = await client.PostAsync(WritePath, null, TestContext.Current.CancellationToken);
+        using HttpResponseMessage response = await client.PostAsync(WritePath, null, TestContext.CurrentContext.CancellationToken);
 
-        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
-        Assert.Equal(1, observedResponses);
-        Assert.Equal(new[] { "GET" }, methods);
+        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.Unauthorized));
+        Assert.That(observedResponses, Is.EqualTo(1));
+        Assert.That(methods, Is.EqualTo(new[] { "GET" }));
     }
 
-    [Fact]
+    [Test]
     public async Task Browser_request_options_disable_redirects_and_keep_credentials_on_both_requests()
     {
         HttpRequestOptionsKey<IDictionary<string, object>> fetchOptionsKey = new("WebAssemblyFetchOptions");
@@ -329,33 +325,31 @@ public class AntiforgeryHandlerTests
         Dictionary<string, object> callerOptions = new() { ["redirect"] = "follow", ["credentials"] = "include" };
         request.Options.Set(fetchOptionsKey, callerOptions);
 
-        using HttpResponseMessage response = await client.SendAsync(request, TestContext.Current.CancellationToken);
+        using HttpResponseMessage response = await client.SendAsync(request, TestContext.CurrentContext.CancellationToken);
 
-        Assert.True(response.IsSuccessStatusCode);
-        Assert.True(request.Options.TryGetValue(fetchOptionsKey, out IDictionary<string, object>? writeOptions));
-        Assert.Equal("manual", writeOptions!["redirect"]);
-        Assert.Equal("include", writeOptions["credentials"]);
-        Assert.Equal(new Dictionary<string, object>
+        Assert.That(response.IsSuccessStatusCode, Is.True);
+        Assert.That(request.Options.TryGetValue(fetchOptionsKey, out IDictionary<string, object>? writeOptions), Is.True);
+        Assert.That(writeOptions!["redirect"], Is.EqualTo("manual"));
+        Assert.That(writeOptions["credentials"], Is.EqualTo("include"));
+        Assert.That(tokenOptions, Is.EqualTo(new Dictionary<string, object>
         {
             ["redirect"] = "manual",
             ["credentials"] = "include"
-        }, tokenOptions);
-        Assert.Equal("follow", callerOptions["redirect"]);
+        }));
+        Assert.That(callerOptions["redirect"], Is.EqualTo("follow"));
     }
 
-    [Fact]
+    [Test]
     public async Task A_transport_that_follows_redirects_is_rejected_before_sending()
     {
         OdinAntiforgeryClientOptions options = new OdinAntiforgeryClientOptions { ServerBaseAddress = new Uri("https://payments.example/") };
         using AntiforgeryHandler handler = new(options) { InnerHandler = new HttpClientHandler() };
         using HttpClient client = new HttpClient(handler, disposeHandler: false) { BaseAddress = options.ServerBaseAddress };
 
-        InvalidOperationException exception = await Assert.ThrowsAsync<InvalidOperationException>(async () =>
+        await Assert.ThatAsync(async () =>
         {
-            using HttpResponseMessage response = await client.PostAsync(WritePath, null, TestContext.Current.CancellationToken);
-        });
-
-        Assert.Contains("AllowAutoRedirect set to false", exception.Message);
+            using HttpResponseMessage response = await client.PostAsync(WritePath, null, TestContext.CurrentContext.CancellationToken);
+        }, Throws.TypeOf<InvalidOperationException>().With.Message.Contains("AllowAutoRedirect set to false"));
     }
 
     private static HttpClient CreateClient(WebApplication app, OdinAntiforgeryClientOptions? options = null)
@@ -375,7 +369,7 @@ public class AntiforgeryHandlerTests
         builder.WebHost.UseKestrel(options => options.Listen(IPAddress.Loopback, 0));
         WebApplication app = builder.Build();
         app.Run(handleRequest);
-        await app.StartAsync(TestContext.Current.CancellationToken);
+        await app.StartAsync(TestContext.CurrentContext.CancellationToken);
         return app;
     }
 

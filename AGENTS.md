@@ -29,8 +29,8 @@ Keep changes scoped to the component being modified unless a shared contract req
 
 ## Toolchain
 
-- Use the .NET SDK pinned by `global.json`: `10.0.300` with `rollForward` set to `latestFeature`.
-- Projects target `net8.0`, `net9.0`, and `net10.0` via `Directory.Build.props`.
+- Use the .NET SDK pinned by `global.json`: `11.0.100` with `rollForward` set to `latestFeature`.
+- Projects target `net8.0`, `net9.0`, `net10.0`, and `net11.0` via `Directory.Build.props`.
 - Package versions are centrally managed in `Directory.Packages.props`.
 - Do not add package versions directly to individual `.csproj` files unless the repo pattern changes.
 
@@ -40,6 +40,7 @@ Prefer narrow validation while developing, then broader validation when touching
 
 ```bash
 dotnet build Odin.slnx
+dotnet test TestsOnly.slnx -f net11.0 --filter "Category!=IntegrationTest"
 dotnet test TestsOnly.slnx -f net10.0 --filter "Category!=IntegrationTest"
 dotnet test TestsOnly.slnx -f net9.0 --filter "Category!=IntegrationTest"
 dotnet test TestsOnly.slnx -f net8.0 --filter "Category!=IntegrationTest"
@@ -48,7 +49,7 @@ dotnet test TestsOnly.slnx -f net8.0 --filter "Category!=IntegrationTest"
 For a single test project:
 
 ```bash
-dotnet test path/to/Tests.Odin.Component.csproj -f net10.0 --filter "Category!=IntegrationTest"
+dotnet test path/to/Tests.Odin.Component.csproj -f net11.0 --filter "Category!=IntegrationTest"
 ```
 
 Run integration tests only when the change explicitly needs them or the user asks for them.
@@ -69,7 +70,7 @@ Run integration tests only when the change explicitly needs them or the user ask
 - Add or update tests in the relevant `Tests` project for behavior changes.
 - This repo uses xUnit in many test projects and NUnit utilities in dedicated testing packages; match the project already in place.
 - Keep tests focused on public behavior and edge cases, especially nullability, validation, and serialization behavior.
-- CI validates `TestsOnly.slnx` for `net10.0`, `net9.0`, and `net8.0`, excluding `Category!=IntegrationTest`.
+- CI validates `TestsOnly.slnx` for `net11.0`, `net10.0`, `net9.0`, and `net8.0`, excluding tests with the `IntegrationTest` category.
 
 ## Package and Release Notes
 

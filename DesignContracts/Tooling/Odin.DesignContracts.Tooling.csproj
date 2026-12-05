@@ -7,7 +7,7 @@
     </PropertyGroup>
 
     <!-- Mimic inclusion of Rewriter at pack time in the tools folder as part of compile process for local development -->
-    <Target Name="CopyRewriterOutputToTools" AfterTargets="Build">
+    <Target Name="CopyRewriterOutputToTools" AfterTargets="Build" Condition="'$(TargetFramework)' != ''">
         <PropertyGroup>
             <RewriterBinDirectory>$(MSBuildProjectDirectory)/../Rewriter/bin/$(Configuration)/$(TargetFramework)/</RewriterBinDirectory>
             <LocalToolsDirectory>$(MSBuildProjectDirectory)/tools/$(TargetFramework)/any/</LocalToolsDirectory>
@@ -23,6 +23,7 @@
     </Target>
 
     <ItemGroup>
+        <ProjectReference Include="../Rewriter/Odin.DesignContracts.Rewriter.csproj" ReferenceOutputAssembly="false" PrivateAssets="all"/>
         <None Include="../../Assets/icon.png" Pack="true" PackagePath=""/>
     </ItemGroup>
 

@@ -1,0 +1,17 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Release" />
+  </Configurations>
+  <Project Path="BackgroundProcessing/Tests/Tests.Odin.BackgroundProcessing.csproj" />
+  <Project Path="Configuration/Tests/Tests.Odin.Configuration.csproj" />
+  <Project Path="CQRS/Tests/Tests.Odin.CQRS.csproj" />
+  <Project Path="DomainDrivenDesign/Tests/Tests.Odin.DDD.csproj" />
+  <Project Path="Email/Tests/Tests.Odin.Email.csproj" />
+  <Project Path="Logging/Tests/Tests.Odin.Logging.csproj" />
+  <Project Path="Messaging/Tests/Tests.Odin.Messaging.csproj" />
+  <Project Path="RemoteFiles/Tests/Tests.Odin.RemoteFiles.csproj" />
+  <Project Path="Strings/Tests/Tests.Odin.Strings.csproj" />
+  <Project Path="System/Tests/Tests.Odin.System.csproj" />
+  <Project Path="Templating/Tests/Tests.Odin.Templating.csproj" />
+  <Project Path="Utility/Tests/Tests.Odin.Utility.csproj" />
+</Solution>

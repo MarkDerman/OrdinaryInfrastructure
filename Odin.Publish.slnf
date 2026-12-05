@@ -1,6 +1,6 @@
 {
   "solution": {
-    "path": "Odin.sln",
+    "path": "Odin.slnx",
     "projects": [
       "BackgroundProcessing/Abstractions/Odin.BackgroundProcessing.Abstractions.csproj",
       "BackgroundProcessing/Hangfire/Odin.BackgroundProcessing.Hangfire.csproj",

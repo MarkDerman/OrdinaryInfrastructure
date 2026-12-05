@@ -1,0 +1,115 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/BackgroundProcessing/">
+    <Project Path="BackgroundProcessing/Abstractions/Odin.BackgroundProcessing.Abstractions.csproj" />
+    <Project Path="BackgroundProcessing/Core/Odin.BackgroundProcessing.csproj" />
+    <Project Path="BackgroundProcessing/Hangfire/Odin.BackgroundProcessing.Hangfire.csproj" />
+    <Project Path="BackgroundProcessing/Tests/Tests.Odin.BackgroundProcessing.csproj" />
+  </Folder>
+  <Folder Name="/Configuration/">
+    <Project Path="Configuration/AzureBlobJson/Odin.Configuration.AzureBlobJson.csproj" />
+    <Project Path="Configuration/AzureKeyVault/Odin.Configuration.AzureKeyVault.csproj" />
+    <Project Path="Configuration/Tests/Tests.Odin.Configuration.csproj" />
+  </Folder>
+  <Folder Name="/CQRS/">
+    <Project Path="CQRS/Abstractions/Odin.CQRS.Abstractions.csproj" />
+    <Project Path="CQRS/Core/Odin.CQRS.csproj" />
+    <Project Path="CQRS/Tests/Tests.Odin.CQRS.csproj" />
+  </Folder>
+  <Folder Name="/Database/">
+    <Project Path="Database/SqlScriptsRunner/Odin.Database.SqlScriptsRunner.csproj" />
+    <Project Path="Database/Tests/Tests.Odin.Database.csproj" />
+  </Folder>
+  <Folder Name="/DesignContracts/">
+    <Project Path="DesignContracts/Analyzers/Odin.DesignContracts.Analyzers.csproj" />
+    <Project Path="DesignContracts/Core/Odin.DesignContracts.csproj" />
+    <Project Path="DesignContracts/CoreTests/Tests.Odin.DesignContracts.csproj" />
+    <Project Path="DesignContracts/Rewriter/Odin.DesignContracts.Rewriter.csproj" />
+    <Project Path="DesignContracts/RewriterTests/Tests.Odin.DesignContracts.Rewriter.csproj" />
+    <Project Path="DesignContracts/TargetsRewritten/TargetsRewritten.csproj" />
+    <Project Path="DesignContracts/TargetsUnrewritten/TargetsUnrewritten.csproj" />
+    <Project Path="DesignContracts/Tooling/Odin.DesignContracts.Tooling.csproj" />
+  </Folder>
+  <Folder Name="/DomainDrivenDesign/">
+    <Project Path="DomainDrivenDesign/Core/Odin.DDD.csproj" />
+    <Project Path="DomainDrivenDesign/Experimental/Odin.DDD.Experimental.csproj" />
+    <Project Path="DomainDrivenDesign/Repositories-EF/Odin.DDD.Repositories.EF.csproj" />
+    <Project Path="DomainDrivenDesign/Tests/Tests.Odin.DDD.csproj" />
+  </Folder>
+  <Folder Name="/Email/">
+    <Project Path="Email/Core/Odin.Email.csproj" />
+    <Project Path="Email/Mailgun/Odin.Email.Mailgun.csproj" />
+    <Project Path="Email/Office365/Odin.Email.Office365.csproj" />
+    <Project Path="Email/Tests/Tests.Odin.Email.csproj" />
+  </Folder>
+  <Folder Name="/Emailing/">
+    <Project Path="Emailing/Core/Odin.Emailing.csproj" />
+    <Project Path="Emailing/Mailgun/Odin.Emailing.Mailgun.csproj" />
+    <Project Path="Emailing/Office365/Odin.Emailing.Office365.csproj" />
+    <Project Path="Emailing/Tests/Tests.Odin.Emailing.csproj" />
+  </Folder>
+  <Folder Name="/Logging/">
+    <Project Path="Logging/Core/Odin.Logging.csproj" />
+    <Project Path="Logging/Tests/Tests.Odin.Logging.csproj" />
+  </Folder>
+  <Folder Name="/Messaging/">
+    <Project Path="Messaging/RabbitMq/Odin.Messaging.RabbitMq.csproj" />
+    <Project Path="Messaging/Tests/Tests.Odin.Messaging.csproj" />
+  </Folder>
+  <Folder Name="/RemoteFiles/">
+    <Project Path="RemoteFiles/Abstractions/Odin.RemoteFiles.Abstractions.csproj" />
+    <Project Path="RemoteFiles/Core/Odin.RemoteFiles.csproj" />
+    <Project Path="RemoteFiles/SFTP/Odin.RemoteFiles.SFTP.csproj" />
+    <Project Path="RemoteFiles/Tests/Tests.Odin.RemoteFiles.csproj" />
+  </Folder>
+  <Folder Name="/Result/">
+    <Project Path="Result/Core/Odin.Result.csproj" />
+    <Project Path="Result/Tests/Tests.Odin.Result.csproj" />
+  </Folder>
+  <Folder Name="/Shared/">
+    <File Path=".editorconfig" />
+    <File Path=".github/workflows/pr-validation.yml" />
+    <File Path=".github/workflows/publish.yml" />
+    <File Path=".gitignore" />
+    <File Path="AGENTS.md" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="GitVersion.yml" />
+    <File Path="global.json" />
+    <File Path="LICENSE.md" />
+    <File Path="nuget.config" />
+    <File Path="Odin.Publish.slnf" />
+    <File Path="README.md" />
+    <File Path="TestsOnly.slnx" />
+  </Folder>
+  <Folder Name="/Strings/">
+    <Project Path="Strings/Core/Odin.Strings.csproj" />
+    <Project Path="Strings/Tests/Tests.Odin.Strings.csproj" />
+  </Folder>
+  <Folder Name="/System/">
+    <Project Path="System/Activator2/Odin.System.Activator2.csproj" />
+    <Project Path="System/Result/Odin.System.Result.csproj" />
+    <Project Path="System/Tests/Tests.Odin.System.csproj" />
+  </Folder>
+  <Folder Name="/Templating/">
+    <Project Path="Templating/Razor.Abstractions/Odin.Templating.Razor.Abstractions.csproj" />
+    <Project Path="Templating/Razor/Odin.Templating.Razor.csproj" />
+    <Project Path="Templating/Tests/Tests.Odin.Templating.csproj" />
+  </Folder>
+  <Folder Name="/Testing/">
+    <Project Path="Testing/Core/Odin.Testing.csproj" />
+    <Project Path="Testing/Fakes/Odin.Testing.Fakes.csproj" />
+    <Project Path="Testing/NUnitUtility/Odin.Testing.NUnitUtility.csproj" />
+    <Project Path="Testing/XUnitUtility/Odin.Testing.XUnitUtility.csproj" />
+    <Project Path="Testing/XUnitV2Utility/Odin.Testing.XUnitV2Utility.csproj" />
+  </Folder>
+  <Folder Name="/Utility/">
+    <Project Path="Utility/Tax/Odin.Utility.Tax.csproj" />
+    <Project Path="Utility/Tests/Tests.Odin.Utility.csproj" />
+    <Project Path="Utility/VaryingValues/Odin.Utility.VaryingValues.csproj" />
+  </Folder>
+</Solution>

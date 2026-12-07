@@ -15,14 +15,20 @@ jobs:
 
     steps:
     - uses: actions/checkout@v4
-    - name: Setup .NET 10
+    - name: Setup .NET SDKs
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: 10.x.x
+        global-json-file: global.json
+        dotnet-version: |
+          8.0.x
+          9.0.x
+          10.0.x
+    - name: Test on .NET 11
+      run: dotnet test TestsOnly.slnx -f net11.0 --verbosity quiet --filter "Category!=IntegrationTest"
     - name: Test on .Net 10
-      run: dotnet test TestsOnly.sln -f net10.0 --verbosity quiet --filter "Category!=IntegrationTest"
+      run: dotnet test TestsOnly.slnx -f net10.0 --verbosity quiet --filter "Category!=IntegrationTest"
     - name: Test on .Net 9
-      run: dotnet test TestsOnly.sln -f net9.0 --verbosity quiet --filter "Category!=IntegrationTest"
+      run: dotnet test TestsOnly.slnx -f net9.0 --verbosity quiet --filter "Category!=IntegrationTest"
     - name: Test on .Net 8
-      run: dotnet test TestsOnly.sln -f net8.0 --verbosity quiet --filter "Category!=IntegrationTest"
+      run: dotnet test TestsOnly.slnx -f net8.0 --verbosity quiet --filter "Category!=IntegrationTest"
 

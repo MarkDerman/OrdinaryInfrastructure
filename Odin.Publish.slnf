@@ -1,6 +1,6 @@
 {
   "solution": {
-    "path": "Odin.sln",
+    "path": "Odin.slnx",
     "projects": [
       "Antiforgery/Client/Odin.Antiforgery.Client.csproj",
       "Antiforgery/Server/Odin.Antiforgery.Server.csproj",

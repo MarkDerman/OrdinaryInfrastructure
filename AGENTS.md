@@ -3,7 +3,7 @@
 ## Repository Overview
 
 Odin, short for 'OrDinary INfrastructure', is a multi-package mono-repo containing packages for .NET line-of-business application development concerns.
-The root solution is `Odin.sln`; `TestsOnly.sln` is used for test validation.
+The root solution is `Odin.slnx`; `TestsOnly.slnx` is used for test validation.
 
 Primary component folders include:
 
@@ -29,8 +29,8 @@ Keep changes scoped to the component being modified unless a shared contract req
 
 ## Toolchain
 
-- Use the .NET SDK pinned by `global.json`: `10.0.300` with `rollForward` set to `latestFeature`.
-- Projects target `net8.0`, `net9.0`, and `net10.0` via `Directory.Build.props`.
+- Use the .NET SDK pinned by `global.json`: `11.0.100` with `rollForward` set to `latestFeature`.
+- Projects target `net8.0`, `net9.0`, `net10.0`, and `net11.0` via `Directory.Build.props`.
 - Package versions are centrally managed in `Directory.Packages.props`.
 - Do not add package versions directly to individual `.csproj` files unless the repo pattern changes.
 
@@ -39,16 +39,17 @@ Keep changes scoped to the component being modified unless a shared contract req
 Prefer narrow validation while developing, then broader validation when touching shared code.
 
 ```bash
-dotnet build Odin.sln
-dotnet test TestsOnly.sln -f net10.0 --filter "Category!=IntegrationTest"
-dotnet test TestsOnly.sln -f net9.0 --filter "Category!=IntegrationTest"
-dotnet test TestsOnly.sln -f net8.0 --filter "Category!=IntegrationTest"
+dotnet build Odin.slnx
+dotnet test TestsOnly.slnx -f net11.0 --filter "Category!=IntegrationTest"
+dotnet test TestsOnly.slnx -f net10.0 --filter "Category!=IntegrationTest"
+dotnet test TestsOnly.slnx -f net9.0 --filter "Category!=IntegrationTest"
+dotnet test TestsOnly.slnx -f net8.0 --filter "Category!=IntegrationTest"
 ```
 
 For a single test project:
 
 ```bash
-dotnet test path/to/Tests.Odin.Component.csproj -f net10.0 --filter "Category!=IntegrationTest"
+dotnet test path/to/Tests.Odin.Component.csproj -f net11.0 --filter "Category!=IntegrationTest"
 ```
 
 Run integration tests only when the change explicitly needs them or the user asks for them.
@@ -69,7 +70,7 @@ Run integration tests only when the change explicitly needs them or the user ask
 - Add or update tests in the relevant `Tests` project for behavior changes.
 - This repo uses xUnit in many test projects and NUnit utilities in dedicated testing packages; match the project already in place.
 - Keep tests focused on public behavior and edge cases, especially nullability, validation, and serialization behavior.
-- CI validates `TestsOnly.sln` for `net10.0`, `net9.0`, and `net8.0`, excluding `Category!=IntegrationTest`.
+- CI validates `TestsOnly.slnx` for `net11.0`, `net10.0`, `net9.0`, and `net8.0`, excluding tests with the `IntegrationTest` category.
 
 ## Package and Release Notes
 

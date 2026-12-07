@@ -29,10 +29,10 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: 10.x.x
+        global-json-file: global.json
         
-    # - name: Run Unit Tests on .Net 10
-    #   run: dotnet test TestsOnly.sln -f net10.0 --verbosity quiet --filter "TestCategory!=IntegrationTest"
+    # - name: Run Unit Tests on .NET 11
+    #   run: dotnet test TestsOnly.slnx -f net11.0 --verbosity quiet --filter "TestCategory!=IntegrationTest"
       
     - name: Install GitVersion
       uses: gittools/actions/gitversion/setup@v0

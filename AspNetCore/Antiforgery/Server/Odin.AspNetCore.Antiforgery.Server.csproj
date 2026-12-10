@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <RootNamespace>Odin.AspNetCore.Antiforgery</RootNamespace>
+        <Description>Issues and validates ASP.NET Core antiforgery tokens for selected application endpoints.</Description>
+        <PackageTags>Antiforgery;CSRF;AspNetCore;Middleware</PackageTags>
+        <PackageIcon>icon.png</PackageIcon>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <WarningsAsErrors>1591;1573</WarningsAsErrors>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <FrameworkReference Include="Microsoft.AspNetCore.App" />
+        <None Include="../../../Assets/icon.png" Pack="true" PackagePath="" />
+        <None Include="../README.md" Pack="true" PackagePath="" />
+    </ItemGroup>
+</Project>

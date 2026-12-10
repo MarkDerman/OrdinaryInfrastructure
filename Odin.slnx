@@ -4,6 +4,12 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
+  <Folder Name="/AspNetCore/" />
+  <Folder Name="/AspNetCore/Antiforgery/">
+    <Project Path="AspNetCore/Antiforgery/Client/Odin.AspNetCore.Antiforgery.Client.csproj" />
+    <Project Path="AspNetCore/Antiforgery/Server/Odin.AspNetCore.Antiforgery.Server.csproj" />
+    <Project Path="AspNetCore\Antiforgery\Tests\Tests.Odin.AspNetCore.Antiforgery.csproj" />
+  </Folder>
   <Folder Name="/BackgroundProcessing/">
     <Project Path="BackgroundProcessing/Abstractions/Odin.BackgroundProcessing.Abstractions.csproj" />
     <Project Path="BackgroundProcessing/Core/Odin.BackgroundProcessing.csproj" />

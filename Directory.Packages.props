@@ -22,6 +22,7 @@
         <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="[8.0.0,)" Condition="!$([System.String]::Copy('$(MSBuildProjectName)').StartsWith('Tests.'))"/>
         <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.8" Condition="$([System.String]::Copy('$(MSBuildProjectName)').StartsWith('Tests.'))"/>
         <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="[8.0.0,)"/>
+        <PackageVersion Include="Microsoft.Extensions.Http" Version="[8.0.0,)"/>
         <PackageVersion Include="Microsoft.Extensions.Logging" Version="[8.0.0,)"/>
         <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="[8.0.0,)" Condition="!$([System.String]::Copy('$(MSBuildProjectName)').StartsWith('Tests.'))"/>
         <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.8" Condition="$([System.String]::Copy('$(MSBuildProjectName)').StartsWith('Tests.'))"/>

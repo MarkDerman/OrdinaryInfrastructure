@@ -20,8 +20,8 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="../Client/Odin.Antiforgery.Client.csproj" />
-        <ProjectReference Include="../Server/Odin.Antiforgery.Server.csproj" />
+        <ProjectReference Include="../Client/Odin.AspNetCore.Antiforgery.Client.csproj" />
+        <ProjectReference Include="../Server/Odin.AspNetCore.Antiforgery.Server.csproj" />
         <Using Include="NUnit.Framework" />
     </ItemGroup>
 </Project>

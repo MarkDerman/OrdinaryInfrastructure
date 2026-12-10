@@ -1,5 +1,5 @@
 using System.Runtime.Versioning;
-using Odin.Antiforgery;
+using Odin.AspNetCore.Antiforgery;
 
 namespace Microsoft.Extensions.DependencyInjection;
 

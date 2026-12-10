@@ -7,9 +7,9 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
-using Odin.Antiforgery;
+using Odin.AspNetCore.Antiforgery;
 
-namespace Tests.Odin.Antiforgery;
+namespace Tests.Odin.AspNetCore.Antiforgery;
 
 public class OdinAntiforgeryTokenEndpointTests
 {

@@ -2,7 +2,7 @@
   <Configurations>
     <BuildType Name="Release" />
   </Configurations>
-  <Project Path="Antiforgery/Tests/Tests.Odin.Antiforgery.csproj" />
+  <Project Path="AspNetCore/Antiforgery/Tests/Tests.Odin.AspNetCore.csproj" />
   <Project Path="BackgroundProcessing/Tests/Tests.Odin.BackgroundProcessing.csproj" />
   <Project Path="Configuration/Tests/Tests.Odin.Configuration.csproj" />
   <Project Path="CQRS/Tests/Tests.Odin.CQRS.csproj" />

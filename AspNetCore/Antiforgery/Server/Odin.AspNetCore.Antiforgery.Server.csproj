@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
-        <RootNamespace>Odin.Antiforgery</RootNamespace>
+        <RootNamespace>Odin.AspNetCore.Antiforgery</RootNamespace>
         <Description>Issues and validates ASP.NET Core antiforgery tokens for selected application endpoints.</Description>
         <PackageTags>Antiforgery;CSRF;AspNetCore;Middleware</PackageTags>
         <PackageIcon>icon.png</PackageIcon>
@@ -9,9 +9,8 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <Compile Include="../AntiforgeryHttpMethods.cs" Link="AntiforgeryHttpMethods.cs" />
         <FrameworkReference Include="Microsoft.AspNetCore.App" />
-        <None Include="../../Assets/icon.png" Pack="true" PackagePath="" />
+        <None Include="../../../Assets/icon.png" Pack="true" PackagePath="" />
         <None Include="../README.md" Pack="true" PackagePath="" />
     </ItemGroup>
 </Project>

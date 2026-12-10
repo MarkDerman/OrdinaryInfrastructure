@@ -1,7 +1,7 @@
 using System.Net.Http.Json;
 using System.Text.Json.Serialization;
 
-namespace Odin.Antiforgery;
+namespace Odin.AspNetCore.Antiforgery;
 
 /// <summary>
 /// Adds antiforgery tokens using a direct HTTP transport with automatic redirects disabled.

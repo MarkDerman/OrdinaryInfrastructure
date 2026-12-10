@@ -2,8 +2,8 @@
   "solution": {
     "path": "Odin.slnx",
     "projects": [
-      "Antiforgery/Client/Odin.Antiforgery.Client.csproj",
-      "Antiforgery/Server/Odin.Antiforgery.Server.csproj",
+      "AspNetCore/Antiforgery/Client/Odin.AspNetCore.Antiforgery.Client.csproj",
+      "AspNetCore/Antiforgery/Server/Odin.AspNetCore.Antiforgery.Server.csproj",
       "BackgroundProcessing/Abstractions/Odin.BackgroundProcessing.Abstractions.csproj",
       "BackgroundProcessing/Hangfire/Odin.BackgroundProcessing.Hangfire.csproj",
       "BackgroundProcessing/Core/Odin.BackgroundProcessing.csproj",

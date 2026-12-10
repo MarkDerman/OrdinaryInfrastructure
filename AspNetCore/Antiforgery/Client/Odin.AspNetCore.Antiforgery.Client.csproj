@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
-        <RootNamespace>Odin.Antiforgery</RootNamespace>
+        <RootNamespace>Odin.AspNetCore.Antiforgery</RootNamespace>
         <Description>Provides a redirect-safe HTTP client for obtaining and sending ASP.NET Core antiforgery tokens.</Description>
         <PackageTags>Antiforgery;CSRF;HttpClient;Client</PackageTags>
         <PackageIcon>icon.png</PackageIcon>
@@ -9,9 +9,14 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <Compile Include="../AntiforgeryHttpMethods.cs" Link="AntiforgeryHttpMethods.cs" />
         <PackageReference Include="Microsoft.Extensions.Http" />
-        <None Include="../../Assets/icon.png" Pack="true" PackagePath="" />
+        <None Include="../../../Assets/icon.png" Pack="true" PackagePath="" />
         <None Include="../README.md" Pack="true" PackagePath="" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Compile Include="..\Server\AntiforgeryHttpMethods.cs">
+        <Link>AntiforgeryHttpMethods.cs</Link>
+      </Compile>
     </ItemGroup>
 </Project>

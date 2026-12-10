@@ -1,4 +1,4 @@
-namespace Odin.Antiforgery;
+namespace Odin.AspNetCore.Antiforgery;
 
 /// <summary>Configures which requests are protected and how tokens are issued.</summary>
 public sealed class OdinAntiforgeryOptions

@@ -3,9 +3,9 @@ using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Options;
 using Moq;
-using Odin.Antiforgery;
+using Odin.AspNetCore.Antiforgery;
 
-namespace Tests.Odin.Antiforgery;
+namespace Tests.Odin.AspNetCore.Antiforgery;
 
 public class OdinAntiforgeryMiddlewareTests
 {

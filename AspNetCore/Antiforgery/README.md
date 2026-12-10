@@ -1,14 +1,14 @@
-# Odin.Antiforgery
+# Odin.AspNetCore.Antiforgery
 
-`Odin.Antiforgery.Server` validates antiforgery tokens for ASP.NET Core endpoints.
-`Odin.Antiforgery.Client` fetches and sends tokens through a protected HTTP client.
+`Odin.AspNetCore.Antiforgery.Server` validates antiforgery tokens for ASP.NET Core endpoints.
+`Odin.AspNetCore.Antiforgery.Client` fetches and sends tokens through a protected HTTP client.
 Applications using Razor forms can install the server package alone.
 
 ## Server setup
 
 Register ASP.NET Core antiforgery services and add Odin after routing,
 authentication, and authorization. Apply `[RequireOdinAntiforgery]` from
-`Odin.Antiforgery` to the actions or controllers that need protection.
+`Odin.AspNetCore.Antiforgery` to the actions or controllers that need protection.
 For applications that select endpoints by path, configure
 `OdinAntiforgeryOptions.Paths` or `PathPrefixes`.
 

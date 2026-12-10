@@ -1,4 +1,4 @@
-namespace Odin.Antiforgery;
+namespace Odin.AspNetCore.Antiforgery;
 
 internal static class AntiforgeryHttpMethods
 {

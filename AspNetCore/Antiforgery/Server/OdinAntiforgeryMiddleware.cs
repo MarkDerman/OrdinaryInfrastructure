@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Options;
 
-namespace Odin.Antiforgery;
+namespace Odin.AspNetCore.Antiforgery;
 
 /// <summary>Validates antiforgery tokens for state-changing requests to protected endpoints.</summary>
 public sealed class OdinAntiforgeryMiddleware(

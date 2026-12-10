@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
-using Odin.Antiforgery;
+using Odin.AspNetCore.Antiforgery;
 
 namespace Microsoft.AspNetCore.Builder;
 
